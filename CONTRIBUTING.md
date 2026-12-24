@@ -21,6 +21,8 @@ Open pull requests against `develop` for features and fixes. Wait for the `verif
 
 Open a pull request into `main` to prepare a release or hotfix. Pull requests into `main` and those involving `release/*` or `hotfix/*` run extended checks as well. Manual and scheduled runs include extended checks. A push to `main` verifies the final commit.
 
+On pull requests from this repository, GitHub Actions updates one test report comment with the commit, counts and duration for each suite. Check the commit before reading the results. For forks and Dependabot, open the run under **Checks** to see the summary. Reports are available for seven days.
+
 ### Releases and hotfixes
 
 After release approval, merge the release or hotfix branch into `main` with a merge commit. Tag that commit with the exact version, for example `0.2.0` for `release/0.2.0`. Open a pull request from `main` back into `develop` and use a merge commit. Delete the temporary release or hotfix branch after integration. Never move an existing version tag.
