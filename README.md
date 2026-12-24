@@ -31,7 +31,9 @@
 
 ## Installation
 
-For the unreleased API shown here, open this checkout in Xcode. In your app, choose **File → Add Package Dependencies → Add Local** and select the folder containing Platea's `Package.swift`. Pick the products your app uses.
+In Xcode, choose **File → Add Package Dependencies** and enter `https://github.com/K-vic98/Platea.git`. Select **Up to Next Minor Version** starting at `0.1.0`, then add the products your target uses.
+
+In a Swift package, use `.package(url: "https://github.com/K-vic98/Platea.git", .upToNextMinor(from: "0.1.0"))`. For paging alone, add `.product(name: "PlateaPaging", package: "Platea")` to your target's dependencies.
 
 | Product | Use it for | Depends on |
 | --- | --- | --- |
@@ -44,7 +46,7 @@ Your app owns its store, network client and page requests. Paging is optional an
 <details>
 <summary>Use a local checkout in Package.swift</summary>
 
-If your app and Platea are in sibling folders, add `.package(path: "../Platea")` to your dependencies. For paging alone, add `.product(name: "PlateaPaging", package: "Platea")` to your target.
+If your app and Platea are in sibling folders, use `.package(path: "../Platea")`. In Xcode, select **Add Local** and open the folder containing Platea’s `Package.swift`.
 
 The API may change before 1.0. Check the [changelog](CHANGELOG.md) before updating.
 
