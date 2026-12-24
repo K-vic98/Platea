@@ -1,0 +1,481 @@
+[iOS and tvOS]
+Platea.GridBoundary | conformsTo Swift.Equatable
+Platea.GridBoundary | conformsTo Swift.Hashable
+Platea.GridBoundary | conformsTo Swift.Sendable
+Platea.GridBoundary | conformsTo Swift.SendableMetatype
+Platea.GridBoundary | public enum GridBoundary
+Platea.GridBoundary.footer | public case footer
+Platea.GridBoundary.header | public case header
+Platea.GridError | conformsTo Swift.Equatable
+Platea.GridError | conformsTo Swift.Error
+Platea.GridError | conformsTo Swift.Sendable
+Platea.GridError | conformsTo Swift.SendableMetatype
+Platea.GridError | public enum GridError
+Platea.GridError.alreadyRegistered(_:) | public case alreadyRegistered(String)
+Platea.GridError.duplicateSection(_:) | public case duplicateSection(String)
+Platea.GridError.duplicateSlot(section:slot:) | public case duplicateSlot(section: String, slot: String)
+Platea.GridError.invalidLayout(_:) | public case invalidLayout(String)
+Platea.GridError.unregistered(_:) | public case unregistered(String)
+Platea.GridImpression | conformsTo Swift.Equatable
+Platea.GridImpression | conformsTo Swift.Sendable
+Platea.GridImpression | conformsTo Swift.SendableMetatype
+Platea.GridImpression | public struct GridImpression
+Platea.GridImpression.duration | public let duration: Duration
+Platea.GridImpression.sectionID | public let sectionID: String
+Platea.GridImpression.slotID | public let slotID: String
+Platea.GridImpression.visibleFraction | public let visibleFraction: Double
+Platea.GridItemAdapter | conformsTo GridItemModel
+Platea.GridItemAdapter | conformsTo Swift.Equatable
+Platea.GridItemAdapter | conformsTo Swift.Sendable
+Platea.GridItemAdapter | conformsTo Swift.SendableMetatype
+Platea.GridItemAdapter | public struct GridItemAdapter<Value, Content> where Value : Sendable, Content : Equatable, Content : Sendable
+Platea.GridItemAdapter.==(_:_:) | public static func == (lhs: GridItemAdapter<Value, Content>, rhs: GridItemAdapter<Value, Content>) -> Bool
+Platea.GridItemAdapter.init(_:slotID:) | public init(_ value: Value, slotID: String) where Value : Equatable, Value == Content
+Platea.GridItemAdapter.init(_:slotID:content:) | public init(_ value: Value, slotID: String, content: Content)
+Platea.GridItemAdapter.slotID | public let slotID: String
+Platea.GridItemAdapter.value | public let value: Value
+Platea.GridItemModel | conformsTo Swift.Equatable
+Platea.GridItemModel | conformsTo Swift.Sendable
+Platea.GridItemModel | conformsTo Swift.SendableMetatype
+Platea.GridItemModel | public protocol GridItemModel : Equatable, Sendable
+Platea.GridItemModel.slotID | public var slotID: String { get }
+Platea.GridLayout | conformsTo Swift.Equatable
+Platea.GridLayout | conformsTo Swift.Sendable
+Platea.GridLayout | conformsTo Swift.SendableMetatype
+Platea.GridLayout | public enum GridLayout
+Platea.GridLayout.custom(_:) | public case custom(String)
+Platea.GridLayout.defaultSpacing | public var defaultSpacing: GridSpacing { get }
+Platea.GridLayout.fitted(estimatedHeight:) | public case fitted(estimatedHeight: CGFloat)
+Platea.GridLayout.fullWidth(height:) | public case fullWidth(height: CGFloat)
+Platea.GridLayout.grid(compact:regular:height:landscape:) | public case grid(compact: Int, regular: Int, height: CGFloat, landscape: Int? = nil)
+Platea.GridLayout.itemWidth(in:regular:landscape:spacing:) | public func itemWidth(in width: CGFloat, regular: Bool, landscape: Bool = false, spacing: GridSpacing? = nil) -> CGFloat?
+Platea.GridLayout.list | public case list
+Platea.GridLayout.loopingGrid(columns:height:) | public case loopingGrid(columns: Int, height: CGFloat)
+Platea.GridLayout.posters(compact:regular:landscape:aspectRatio:) | public case posters(compact: Int, regular: Int, landscape: Int? = nil, aspectRatio: CGFloat)
+Platea.GridLayout.rail(width:height:scrolling:) | public case rail(width: CGFloat, height: CGFloat, scrolling: GridRailScrolling = .continuous)
+Platea.GridLayoutContext | conformsTo Swift.Sendable
+Platea.GridLayoutContext | conformsTo Swift.SendableMetatype
+Platea.GridLayoutContext | public @MainActor struct GridLayoutContext
+Platea.GridLayoutContext.environment | public @MainActor let environment: any NSCollectionLayoutEnvironment
+Platea.GridLayoutContext.itemCount | public @MainActor let itemCount: Int
+Platea.GridLayoutContext.sectionID | public @MainActor let sectionID: String
+Platea.GridLayoutContext.spacing | public @MainActor let spacing: GridSpacing
+Platea.GridPaginationTrigger | conformsTo Swift.Equatable
+Platea.GridPaginationTrigger | conformsTo Swift.Hashable
+Platea.GridPaginationTrigger | conformsTo Swift.Sendable
+Platea.GridPaginationTrigger | conformsTo Swift.SendableMetatype
+Platea.GridPaginationTrigger | public enum GridPaginationTrigger
+Platea.GridPaginationTrigger.display | public case display
+Platea.GridPaginationTrigger.prefetchAndDisplay | public case prefetchAndDisplay
+Platea.GridPrefetchContext | conformsTo Swift.Equatable
+Platea.GridPrefetchContext | conformsTo Swift.Sendable
+Platea.GridPrefetchContext | conformsTo Swift.SendableMetatype
+Platea.GridPrefetchContext | public struct GridPrefetchContext
+Platea.GridPrefetchContext.remaining | public let remaining: Int
+Platea.GridPrefetchContext.sectionID | public let sectionID: String
+Platea.GridPrefetchContext.size | public let size: CGSize
+Platea.GridPrefetchContext.slotID | public let slotID: String
+Platea.GridRailScrolling | conformsTo Swift.Equatable
+Platea.GridRailScrolling | conformsTo Swift.Hashable
+Platea.GridRailScrolling | conformsTo Swift.Sendable
+Platea.GridRailScrolling | conformsTo Swift.SendableMetatype
+Platea.GridRailScrolling | public enum GridRailScrolling
+Platea.GridRailScrolling.continuous | public case continuous
+Platea.GridRailScrolling.continuousGroupLeadingBoundary | public case continuousGroupLeadingBoundary
+Platea.GridRailScrolling.groupPaging | public case groupPaging
+Platea.GridRailScrolling.groupPagingCentered | public case groupPagingCentered
+Platea.GridRailScrolling.paging | public case paging
+Platea.GridSection | conformsTo Swift.Sendable
+Platea.GridSection | conformsTo Swift.SendableMetatype
+Platea.GridSection | public struct GridSection
+Platea.GridSection.id | public let id: String
+Platea.GridSection.init(id:layout:items:spacing:) | public init(id: String, layout: GridLayout, items: [any GridItemModel], spacing: GridSpacing? = nil)
+Platea.GridSection.items | public let items: [any GridItemModel]
+Platea.GridSection.layout | public let layout: GridLayout
+Platea.GridSection.spacing | public let spacing: GridSpacing
+Platea.GridSelection | conformsTo Swift.Equatable
+Platea.GridSelection | conformsTo Swift.Sendable
+Platea.GridSelection | conformsTo Swift.SendableMetatype
+Platea.GridSelection | public struct GridSelection<Model> where Model : GridItemModel
+Platea.GridSelection.itemIndex | public let itemIndex: Int
+Platea.GridSelection.model | public let model: Model
+Platea.GridSelection.sectionID | public let sectionID: String
+Platea.GridSelection.sectionIndex | public let sectionIndex: Int
+Platea.GridSelection.slotID | public let slotID: String
+Platea.GridSnapshot | conformsTo Swift.Equatable
+Platea.GridSnapshot | conformsTo Swift.Sendable
+Platea.GridSnapshot | conformsTo Swift.SendableMetatype
+Platea.GridSnapshot | public struct GridSnapshot
+Platea.GridSnapshot.==(_:_:) | public static func == (lhs: GridSnapshot, rhs: GridSnapshot) -> Bool
+Platea.GridSnapshot.init() | public init()
+Platea.GridSnapshot.init(_:) | public init(_ sections: [GridSection]) throws(GridError)
+Platea.GridSnapshot.itemCount | public var itemCount: Int { get }
+Platea.GridSnapshot.sections | public let sections: [GridSection]
+Platea.GridSpacing | conformsTo Swift.Equatable
+Platea.GridSpacing | conformsTo Swift.Sendable
+Platea.GridSpacing | conformsTo Swift.SendableMetatype
+Platea.GridSpacing | public struct GridSpacing
+Platea.GridSpacing.bottomInset | public let bottomInset: CGFloat
+Platea.GridSpacing.columnWidth(in:columns:) | public func columnWidth(in width: CGFloat, columns: Int) -> CGFloat?
+Platea.GridSpacing.horizontalInset | public let horizontalInset: CGFloat
+Platea.GridSpacing.init(horizontalInset:topInset:bottomInset:itemGap:rowGap:) | public init(horizontalInset: CGFloat = 16, topInset: CGFloat = 0, bottomInset: CGFloat = 20, itemGap: CGFloat = 8, rowGap: CGFloat = 8)
+Platea.GridSpacing.itemGap | public let itemGap: CGFloat
+Platea.GridSpacing.rowGap | public let rowGap: CGFloat
+Platea.GridSpacing.standard | public static let standard: GridSpacing
+Platea.GridSpacing.topInset | public let topInset: CGFloat
+Platea.GridSpacing.zero | public static let zero: GridSpacing
+Platea.GridTransitionSourceProviding | public @MainActor protocol GridTransitionSourceProviding : AnyObject
+Platea.GridTransitionSourceProviding.gridTransitionSource | public @MainActor var gridTransitionSource: UIView? { get }
+Platea.PlateaController | conformsTo Foundation.NSCoding
+Platea.PlateaController | conformsTo Foundation.NSExtensionRequestHandling
+Platea.PlateaController | conformsTo ObjectiveC.NSObjectProtocol
+Platea.PlateaController | conformsTo PlateaGrid
+Platea.PlateaController | conformsTo Swift.CVarArg
+Platea.PlateaController | conformsTo Swift.CustomDebugStringConvertible
+Platea.PlateaController | conformsTo Swift.CustomStringConvertible
+Platea.PlateaController | conformsTo Swift.Equatable
+Platea.PlateaController | conformsTo Swift.Hashable
+Platea.PlateaController | conformsTo UIKit.UIActivityItemsConfigurationProviding
+Platea.PlateaController | conformsTo UIKit.UIAppearanceContainer
+Platea.PlateaController | conformsTo UIKit.UIContentContainer
+Platea.PlateaController | conformsTo UIKit.UIFocusEnvironment
+Platea.PlateaController | conformsTo UIKit.UIResponderStandardEditActions
+Platea.PlateaController | conformsTo UIKit.UIStateRestoring
+Platea.PlateaController | conformsTo UIKit.UITraitChangeObservable
+Platea.PlateaController | conformsTo UIKit.UITraitEnvironment
+Platea.PlateaController | conformsTo UIKit.UIUserActivityRestoring
+Platea.PlateaController | inheritsFrom UIKit.UIViewController
+Platea.PlateaController | public @MainActor final class PlateaController
+Platea.PlateaController.gridView | public @MainActor var gridView: PlateaGridView { get }
+Platea.PlateaController.init() | public @MainActor init()
+Platea.PlateaController.loadView() | public @MainActor override func loadView()
+Platea.PlateaController.viewDidAppear(_:) | public @MainActor override func viewDidAppear(_ animated: Bool)
+Platea.PlateaController.viewDidDisappear(_:) | public @MainActor override func viewDidDisappear(_ animated: Bool)
+Platea.PlateaController.viewWillDisappear(_:) | public @MainActor override func viewWillDisappear(_ animated: Bool)
+Platea.PlateaGrid | public @MainActor protocol PlateaGrid : AnyObject
+Platea.PlateaGrid.VisibleItemsHandler | public typealias VisibleItemsHandler = @MainActor @Sendable ([any NSCollectionLayoutVisibleItem], CGPoint, any NSCollectionLayoutEnvironment, Bool) -> Void
+Platea.PlateaGrid.canFocusItem | public @MainActor var canFocusItem: (@MainActor @Sendable (String, String) -> Bool)? { get set }
+Platea.PlateaGrid.cancelPrefetching() | public @MainActor func cancelPrefetching()
+Platea.PlateaGrid.collectionView | public @MainActor var collectionView: UICollectionView { get }
+Platea.PlateaGrid.gridView | public @MainActor var gridView: PlateaGridView { get }
+Platea.PlateaGrid.isImpressionTrackingPaused | public @MainActor var isImpressionTrackingPaused: Bool { get set }
+Platea.PlateaGrid.isLoading | public @MainActor var isLoading: Bool { get set }
+Platea.PlateaGrid.loadingIndicator | public @MainActor var loadingIndicator: UIView? { get set }
+Platea.PlateaGrid.onImpression(minimumVisibleFraction:minimumDuration:perform:) | public @MainActor func onImpression(minimumVisibleFraction: Double = 0.5, minimumDuration: Duration = .seconds(1), perform: (@MainActor @Sendable (GridImpression) -> Void)?)
+Platea.PlateaGrid.onNearEnd(of:within:trigger:perform:) | public @MainActor func onNearEnd(of sectionID: String, within remaining: Int = 0, trigger: GridPaginationTrigger = .prefetchAndDisplay, perform: (@MainActor @Sendable (GridPrefetchContext) -> Void)?)
+Platea.PlateaGrid.onVisibleItemsChange(in:perform:) | public @MainActor func onVisibleItemsChange(in sectionID: String, perform: Self.VisibleItemsHandler?)
+Platea.PlateaGrid.prefetch(_:perform:) | public @MainActor func prefetch<Model>(_ type: Model.Type, perform: (@MainActor @Sendable (GridPrefetchContext, Model) async -> Void)?) where Model : GridItemModel
+Platea.PlateaGrid.preservesRailPositions | public @MainActor var preservesRailPositions: Bool { get set }
+Platea.PlateaGrid.preservesReadingPosition | public @MainActor var preservesReadingPosition: Bool { get set }
+Platea.PlateaGrid.railPositions | public @MainActor var railPositions: [String : String] { get }
+Platea.PlateaGrid.register(_:cell:configure:onSelect:) | public @MainActor func register<Model, Cell>(_ model: Model.Type, cell: Cell.Type, configure: @escaping @MainActor @Sendable (Cell, Model) -> Void, onSelect: @escaping @MainActor @Sendable (GridSelection<Model>) -> Void = { _ in }) throws(GridError) where Model : GridItemModel, Cell : UICollectionViewCell
+Platea.PlateaGrid.registerBackground(_:in:) | public @MainActor func registerBackground<View>(_ view: View.Type, in sectionID: String) throws(GridError) where View : UICollectionReusableView
+Platea.PlateaGrid.registerBoundary(_:in:view:height:pinned:configure:) | public @MainActor func registerBoundary<View>(_ edge: GridBoundary, in sectionID: String, view: View.Type, height: NSCollectionLayoutDimension, pinned: Bool = false, configure: @escaping @MainActor @Sendable (View, GridSection) -> Void) throws(GridError) where View : UICollectionReusableView
+Platea.PlateaGrid.registerLayout(_:make:) | public @discardableResult @MainActor func registerLayout(_ key: String, make: @escaping @MainActor @Sendable (GridLayoutContext) -> NSCollectionLayoutSection) throws(GridError) -> GridLayout
+Platea.PlateaGrid.render(_:animated:) | public @MainActor func render(_ plan: GridSnapshot, animated: Bool = false) throws(GridError)
+Platea.PlateaGrid.render(_:animated:) | public @MainActor func render(_ sections: [GridSection], animated: Bool = false) throws(GridError)
+Platea.PlateaGrid.resetImpressions() | public @MainActor func resetImpressions()
+Platea.PlateaGrid.restoreRailPositions(_:) | public @MainActor func restoreRailPositions(_ positions: [String : String])
+Platea.PlateaGrid.scroll(toSection:slotID:animated:) | public @discardableResult @MainActor func scroll(toSection sectionID: String, slotID: String? = nil, animated: Bool = true) -> Bool
+Platea.PlateaGrid.transitionSource(in:slotID:) | public @MainActor func transitionSource(in sectionID: String, slotID: String) -> UIView?
+Platea.PlateaGrid.visibleCell(in:slotID:) | public @MainActor func visibleCell(in sectionID: String, slotID: String) -> UICollectionViewCell?
+Platea.PlateaGrid.willDisplayItem | public @MainActor var willDisplayItem: (@MainActor @Sendable (String, String, Int) -> Void)? { get set }
+Platea.PlateaGridView | conformsTo CoreLocation.CLBodyIdentifiable
+Platea.PlateaGridView | conformsTo Foundation.NSCoding
+Platea.PlateaGridView | conformsTo ObjectiveC.NSObjectProtocol
+Platea.PlateaGridView | conformsTo PlateaGrid
+Platea.PlateaGridView | conformsTo QuartzCore.CALayerDelegate
+Platea.PlateaGridView | conformsTo Swift.CVarArg
+Platea.PlateaGridView | conformsTo Swift.Copyable
+Platea.PlateaGridView | conformsTo Swift.CustomDebugStringConvertible
+Platea.PlateaGridView | conformsTo Swift.CustomStringConvertible
+Platea.PlateaGridView | conformsTo Swift.Equatable
+Platea.PlateaGridView | conformsTo Swift.Escapable
+Platea.PlateaGridView | conformsTo Swift.Hashable
+Platea.PlateaGridView | conformsTo UIKit.UIAccessibilityIdentification
+Platea.PlateaGridView | conformsTo UIKit.UIActivityItemsConfigurationProviding
+Platea.PlateaGridView | conformsTo UIKit.UIAppearance
+Platea.PlateaGridView | conformsTo UIKit.UIAppearanceContainer
+Platea.PlateaGridView | conformsTo UIKit.UICollectionViewDataSourcePrefetching
+Platea.PlateaGridView | conformsTo UIKit.UICollectionViewDelegate
+Platea.PlateaGridView | conformsTo UIKit.UIDynamicItem
+Platea.PlateaGridView | conformsTo UIKit.UIFocusEnvironment
+Platea.PlateaGridView | conformsTo UIKit.UIFocusItem
+Platea.PlateaGridView | conformsTo UIKit.UIFocusItemContainer
+Platea.PlateaGridView | conformsTo UIKit.UIPopoverPresentationControllerSourceItem
+Platea.PlateaGridView | conformsTo UIKit.UIResponderStandardEditActions
+Platea.PlateaGridView | conformsTo UIKit.UIScrollViewDelegate
+Platea.PlateaGridView | conformsTo UIKit.UITraitChangeObservable
+Platea.PlateaGridView | conformsTo UIKit.UITraitEnvironment
+Platea.PlateaGridView | conformsTo UIKit.UIUserActivityRestoring
+Platea.PlateaGridView | conformsTo UIUtilities.UICoordinateSpace
+Platea.PlateaGridView | inheritsFrom UIKit.UIView
+Platea.PlateaGridView | public @MainActor final class PlateaGridView
+Platea.PlateaGridView.collectionView(_:canFocusItemAt:) | public @MainActor func collectionView(_ view: UICollectionView, canFocusItemAt path: IndexPath) -> Bool
+Platea.PlateaGridView.collectionView(_:cancelPrefetchingForItemsAt:) | public @MainActor func collectionView(_ view: UICollectionView, cancelPrefetchingForItemsAt paths: [IndexPath])
+Platea.PlateaGridView.collectionView(_:didEndDisplaying:forItemAt:) | public @MainActor func collectionView(_ view: UICollectionView, didEndDisplaying cell: UICollectionViewCell, forItemAt indexPath: IndexPath)
+Platea.PlateaGridView.collectionView(_:didSelectItemAt:) | public @MainActor func collectionView(_ view: UICollectionView, didSelectItemAt indexPath: IndexPath)
+Platea.PlateaGridView.collectionView(_:didUpdateFocusIn:with:) | public @MainActor func collectionView(_ view: UICollectionView, didUpdateFocusIn context: UICollectionViewFocusUpdateContext, with coordinator: UIFocusAnimationCoordinator)
+Platea.PlateaGridView.collectionView(_:performPrimaryActionForItemAt:) | public @MainActor func collectionView(_ view: UICollectionView, performPrimaryActionForItemAt indexPath: IndexPath)
+Platea.PlateaGridView.collectionView(_:prefetchItemsAt:) | public @MainActor func collectionView(_ view: UICollectionView, prefetchItemsAt paths: [IndexPath])
+Platea.PlateaGridView.collectionView(_:willDisplay:forItemAt:) | public @MainActor func collectionView(_ view: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath)
+Platea.PlateaGridView.didMoveToWindow() | public @MainActor override func didMoveToWindow()
+Platea.PlateaGridView.gridView | public @MainActor var gridView: PlateaGridView { get }
+Platea.PlateaGridView.indexPathForPreferredFocusedView(in:) | public @MainActor func indexPathForPreferredFocusedView(in view: UICollectionView) -> IndexPath?
+Platea.PlateaGridView.init(frame:) | public @MainActor override init(frame: CGRect)
+Platea.PlateaGridView.layoutSubviews() | public @MainActor override func layoutSubviews()
+Platea.PlateaGridView.scrollViewDidScroll(_:) | public @MainActor func scrollViewDidScroll(_ scrollView: UIScrollView)
+PlateaPaging.PageState | conformsTo Swift.Equatable
+PlateaPaging.PageState | conformsTo Swift.Sendable
+PlateaPaging.PageState | conformsTo Swift.SendableMetatype
+PlateaPaging.PageState | public struct PageState<Item, Cursor, Failure> where Item : Equatable, Item : Identifiable, Item : Sendable, Cursor : Hashable, Cursor : Sendable, Failure : Equatable, Failure : Sendable, Item.ID : Sendable
+PlateaPaging.PageState.Event | conformsTo Swift.Equatable
+PlateaPaging.PageState.Event | conformsTo Swift.Sendable
+PlateaPaging.PageState.Event | conformsTo Swift.SendableMetatype
+PlateaPaging.PageState.Event | public enum Event
+PlateaPaging.PageState.Event.appeared | public case appeared
+PlateaPaging.PageState.Event.cancel | public case cancel
+PlateaPaging.PageState.Event.failed(_:_:) | public case failed(PageState<Item, Cursor, Failure>.Request, Failure)
+PlateaPaging.PageState.Event.loaded(_:items:next:) | public case loaded(PageState<Item, Cursor, Failure>.Request, items: [Item], next: Cursor?)
+PlateaPaging.PageState.Event.nearEnd | public case nearEnd
+PlateaPaging.PageState.Event.refresh | public case refresh
+PlateaPaging.PageState.Event.reset | public case reset
+PlateaPaging.PageState.Event.retry | public case retry
+PlateaPaging.PageState.Load | conformsTo Swift.Equatable
+PlateaPaging.PageState.Load | conformsTo Swift.Sendable
+PlateaPaging.PageState.Load | conformsTo Swift.SendableMetatype
+PlateaPaging.PageState.Load | public enum Load
+PlateaPaging.PageState.Load.initial | public case initial
+PlateaPaging.PageState.Load.more(_:) | public case more(Cursor)
+PlateaPaging.PageState.Load.refresh | public case refresh
+PlateaPaging.PageState.Phase | conformsTo Swift.Equatable
+PlateaPaging.PageState.Phase | conformsTo Swift.Sendable
+PlateaPaging.PageState.Phase | conformsTo Swift.SendableMetatype
+PlateaPaging.PageState.Phase | public enum Phase
+PlateaPaging.PageState.Phase.failed(_:_:) | public case failed(PageState<Item, Cursor, Failure>.Load, Failure)
+PlateaPaging.PageState.Phase.idle | public case idle
+PlateaPaging.PageState.Phase.loading(_:) | public case loading(PageState<Item, Cursor, Failure>.Request)
+PlateaPaging.PageState.Phase.ready | public case ready
+PlateaPaging.PageState.Request | conformsTo Swift.Equatable
+PlateaPaging.PageState.Request | conformsTo Swift.Sendable
+PlateaPaging.PageState.Request | conformsTo Swift.SendableMetatype
+PlateaPaging.PageState.Request | public struct Request
+PlateaPaging.PageState.Request.cursor | public var cursor: Cursor? { get }
+PlateaPaging.PageState.Request.listID | public let listID: String
+PlateaPaging.PageState.Request.load | public let load: PageState<Item, Cursor, Failure>.Load
+PlateaPaging.PageState.Request.serial | public let serial: UInt64
+PlateaPaging.PageState.activeRequest | public var activeRequest: PageState<Item, Cursor, Failure>.Request? { get }
+PlateaPaging.PageState.canLoadMore | public var canLoadMore: Bool { get }
+PlateaPaging.PageState.init(listID:) | public init(listID: String)
+PlateaPaging.PageState.isEmpty | public var isEmpty: Bool { get }
+PlateaPaging.PageState.items | public var items: [Item] { get }
+PlateaPaging.PageState.listID | public let listID: String
+PlateaPaging.PageState.next | public var next: Cursor? { get }
+PlateaPaging.PageState.phase | public var phase: PageState<Item, Cursor, Failure>.Phase { get }
+PlateaPaging.PageState.reduce(_:) | public mutating func reduce(_ event: PageState<Item, Cursor, Failure>.Event) -> PageState<Item, Cursor, Failure>.Request?
+PlateaPaging.SectionLoadingPolicy | conformsTo Swift.Equatable
+PlateaPaging.SectionLoadingPolicy | conformsTo Swift.Sendable
+PlateaPaging.SectionLoadingPolicy | conformsTo Swift.SendableMetatype
+PlateaPaging.SectionLoadingPolicy | public struct SectionLoadingPolicy
+PlateaPaging.SectionLoadingPolicy.Execution | conformsTo Swift.Equatable
+PlateaPaging.SectionLoadingPolicy.Execution | conformsTo Swift.Sendable
+PlateaPaging.SectionLoadingPolicy.Execution | conformsTo Swift.SendableMetatype
+PlateaPaging.SectionLoadingPolicy.Execution | public enum Execution
+PlateaPaging.SectionLoadingPolicy.Execution.parallel(maxConcurrent:) | public case parallel(maxConcurrent: Int)
+PlateaPaging.SectionLoadingPolicy.Execution.sequential | public case sequential
+PlateaPaging.SectionLoadingPolicy.Presentation | conformsTo Swift.Equatable
+PlateaPaging.SectionLoadingPolicy.Presentation | conformsTo Swift.Hashable
+PlateaPaging.SectionLoadingPolicy.Presentation | conformsTo Swift.Sendable
+PlateaPaging.SectionLoadingPolicy.Presentation | conformsTo Swift.SendableMetatype
+PlateaPaging.SectionLoadingPolicy.Presentation | public enum Presentation
+PlateaPaging.SectionLoadingPolicy.Presentation.asReady | public case asReady
+PlateaPaging.SectionLoadingPolicy.Presentation.together | public case together
+PlateaPaging.SectionLoadingPolicy.execution | public var execution: SectionLoadingPolicy.Execution
+PlateaPaging.SectionLoadingPolicy.init(execution:presentation:) | public init(execution: SectionLoadingPolicy.Execution = .parallel(maxConcurrent: 4), presentation: SectionLoadingPolicy.Presentation = .asReady)
+PlateaPaging.SectionLoadingPolicy.load(_:isolation:fetch:onUpdate:) | public func load<Request, Output>(_ requests: [Request], isolation: isolated (any Actor)? = #isolation, fetch: @escaping @Sendable (Request) async -> Output, onUpdate: ([(request: Request, result: Output)]) async -> Void) async where Request : Sendable, Output : Sendable
+PlateaPaging.SectionLoadingPolicy.presentation | public var presentation: SectionLoadingPolicy.Presentation
+PlateaPaging.SectionState | conformsTo Swift.Equatable
+PlateaPaging.SectionState | conformsTo Swift.Sendable
+PlateaPaging.SectionState | conformsTo Swift.SendableMetatype
+PlateaPaging.SectionState | public struct SectionState<Value, Failure> where Value : Equatable, Value : Sendable, Failure : Equatable, Failure : Sendable
+PlateaPaging.SectionState.Event | conformsTo Swift.Equatable
+PlateaPaging.SectionState.Event | conformsTo Swift.Sendable
+PlateaPaging.SectionState.Event | conformsTo Swift.SendableMetatype
+PlateaPaging.SectionState.Event | public enum Event
+PlateaPaging.SectionState.Event.appeared | public case appeared
+PlateaPaging.SectionState.Event.cancel | public case cancel
+PlateaPaging.SectionState.Event.failed(_:_:) | public case failed(SectionState<Value, Failure>.Request, Failure)
+PlateaPaging.SectionState.Event.loaded(_:_:) | public case loaded(SectionState<Value, Failure>.Request, Value)
+PlateaPaging.SectionState.Event.refresh | public case refresh
+PlateaPaging.SectionState.Event.reset | public case reset
+PlateaPaging.SectionState.Event.retry | public case retry
+PlateaPaging.SectionState.Phase | conformsTo Swift.Equatable
+PlateaPaging.SectionState.Phase | conformsTo Swift.Sendable
+PlateaPaging.SectionState.Phase | conformsTo Swift.SendableMetatype
+PlateaPaging.SectionState.Phase | public enum Phase
+PlateaPaging.SectionState.Phase.failed(_:) | public case failed(Failure)
+PlateaPaging.SectionState.Phase.idle | public case idle
+PlateaPaging.SectionState.Phase.loading(_:) | public case loading(SectionState<Value, Failure>.Request)
+PlateaPaging.SectionState.Phase.ready | public case ready
+PlateaPaging.SectionState.Request | conformsTo Swift.Equatable
+PlateaPaging.SectionState.Request | conformsTo Swift.Sendable
+PlateaPaging.SectionState.Request | conformsTo Swift.SendableMetatype
+PlateaPaging.SectionState.Request | public struct Request
+PlateaPaging.SectionState.Request.sectionID | public let sectionID: String
+PlateaPaging.SectionState.Request.serial | public let serial: UInt64
+PlateaPaging.SectionState.activeRequest | public var activeRequest: SectionState<Value, Failure>.Request? { get }
+PlateaPaging.SectionState.init(sectionID:) | public init(sectionID: String)
+PlateaPaging.SectionState.phase | public var phase: SectionState<Value, Failure>.Phase { get }
+PlateaPaging.SectionState.reduce(_:) | public mutating func reduce(_ event: SectionState<Value, Failure>.Event) -> SectionState<Value, Failure>.Request?
+PlateaPaging.SectionState.sectionID | public let sectionID: String
+PlateaPaging.SectionState.value | public var value: Value? { get }
+PlateaSwiftUI.PlateaGrid.registerHosting(_:content:onSelect:) | public @MainActor func registerHosting<Model, Row>(_ model: Model.Type, @ViewBuilder content: @escaping @MainActor @Sendable (Model) -> Row, onSelect: @escaping @MainActor @Sendable (GridSelection<Model>) -> Void = { _ in }) throws(GridError) where Model : GridItemModel, Row : View
+PlateaSwiftUI.PlateaView | conformsTo Swift.Sendable
+PlateaSwiftUI.PlateaView | conformsTo Swift.SendableMetatype
+PlateaSwiftUI.PlateaView | conformsTo SwiftUI.UIViewControllerRepresentable
+PlateaSwiftUI.PlateaView | conformsTo SwiftUICore.View
+PlateaSwiftUI.PlateaView | public @MainActor struct PlateaView<Action>
+PlateaSwiftUI.PlateaView.Coordinator | conformsTo Swift.Sendable
+PlateaSwiftUI.PlateaView.Coordinator | conformsTo Swift.SendableMetatype
+PlateaSwiftUI.PlateaView.Coordinator | public @MainActor final class Coordinator
+PlateaSwiftUI.PlateaView.Send | public typealias Send = @MainActor @Sendable (Action) -> Void
+PlateaSwiftUI.PlateaView.dismantleUIViewController(_:coordinator:) | public @MainActor static func dismantleUIViewController(_ grid: PlateaController, coordinator: PlateaView<Action>.Coordinator)
+PlateaSwiftUI.PlateaView.init(_:onAction:onError:configure:) | public @MainActor init(_ sections: [GridSection], onAction: @escaping PlateaView<Action>.Send, onError: @escaping @MainActor @Sendable (any Error) -> Void, configure: @escaping @MainActor @Sendable (PlateaController, @escaping PlateaView<Action>.Send) throws -> Void)
+PlateaSwiftUI.PlateaView.init(_:onError:configure:) | public @MainActor init(_ sections: [GridSection], onError: @escaping @MainActor @Sendable (any Error) -> Void, configure: @escaping @MainActor @Sendable (PlateaController) throws -> Void)
+PlateaSwiftUI.PlateaView.loading(_:) | public @MainActor func loading(_ isLoading: Bool) -> PlateaView<Action>
+PlateaSwiftUI.PlateaView.makeCoordinator() | public @MainActor func makeCoordinator() -> PlateaView<Action>.Coordinator
+PlateaSwiftUI.PlateaView.makeUIViewController(context:) | public @MainActor func makeUIViewController(context: PlateaView<Action>.Context) -> PlateaController
+PlateaSwiftUI.PlateaView.updateUIViewController(_:context:) | public @MainActor func updateUIViewController(_ grid: PlateaController, context: PlateaView<Action>.Context)
+
+[iOS only]
+Platea.GridCarouselCell | conformsTo CoreLocation.CLBodyIdentifiable
+Platea.GridCarouselCell | conformsTo CoreMotion.CMBodyIdentifiable
+Platea.GridCarouselCell | conformsTo Foundation.NSCoding
+Platea.GridCarouselCell | conformsTo ObjectiveC.NSObjectProtocol
+Platea.GridCarouselCell | conformsTo QuartzCore.CALayerDelegate
+Platea.GridCarouselCell | conformsTo Swift.CVarArg
+Platea.GridCarouselCell | conformsTo Swift.CustomDebugStringConvertible
+Platea.GridCarouselCell | conformsTo Swift.CustomStringConvertible
+Platea.GridCarouselCell | conformsTo Swift.Equatable
+Platea.GridCarouselCell | conformsTo Swift.Hashable
+Platea.GridCarouselCell | conformsTo Swift.SendableMetatype
+Platea.GridCarouselCell | conformsTo UIKit.UIAccessibilityIdentification
+Platea.GridCarouselCell | conformsTo UIKit.UIActivityItemsConfigurationProviding
+Platea.GridCarouselCell | conformsTo UIKit.UIAppearance
+Platea.GridCarouselCell | conformsTo UIKit.UIAppearanceContainer
+Platea.GridCarouselCell | conformsTo UIKit.UICollectionViewDataSource
+Platea.GridCarouselCell | conformsTo UIKit.UICollectionViewDelegate
+Platea.GridCarouselCell | conformsTo UIKit.UIDynamicItem
+Platea.GridCarouselCell | conformsTo UIKit.UIFocusEnvironment
+Platea.GridCarouselCell | conformsTo UIKit.UIFocusItem
+Platea.GridCarouselCell | conformsTo UIKit.UIFocusItemContainer
+Platea.GridCarouselCell | conformsTo UIKit.UILargeContentViewerItem
+Platea.GridCarouselCell | conformsTo UIKit.UIPasteConfigurationSupporting
+Platea.GridCarouselCell | conformsTo UIKit.UIPopoverPresentationControllerSourceItem
+Platea.GridCarouselCell | conformsTo UIKit.UIResponderStandardEditActions
+Platea.GridCarouselCell | conformsTo UIKit.UIScrollViewDelegate
+Platea.GridCarouselCell | conformsTo UIKit.UITraitChangeObservable
+Platea.GridCarouselCell | conformsTo UIKit.UITraitEnvironment
+Platea.GridCarouselCell | conformsTo UIKit.UIUserActivityRestoring
+Platea.GridCarouselCell | conformsTo UIUtilities.UICoordinateSpace
+Platea.GridCarouselCell | inheritsFrom UIKit.UICollectionViewCell
+Platea.GridCarouselCell | public @MainActor final class GridCarouselCell
+Platea.GridCarouselCell.collectionView(_:cellForItemAt:) | public @MainActor func collectionView(_ view: UICollectionView, cellForItemAt path: IndexPath) -> UICollectionViewCell
+Platea.GridCarouselCell.collectionView(_:didSelectItemAt:) | public @MainActor func collectionView(_ view: UICollectionView, didSelectItemAt path: IndexPath)
+Platea.GridCarouselCell.collectionView(_:numberOfItemsInSection:) | public @MainActor func collectionView(_ view: UICollectionView, numberOfItemsInSection section: Int) -> Int
+Platea.GridCarouselCell.collectionView(_:performPrimaryActionForItemAt:) | public @MainActor func collectionView(_ view: UICollectionView, performPrimaryActionForItemAt path: IndexPath)
+Platea.GridCarouselCell.configure(page:count:pageSize:top:autoAdvance:adjacentAlpha:configure:onSelect:) | public @MainActor func configure<Page>(page: Page.Type, count: Int, pageSize: CGSize, top: CGFloat = 0, autoAdvance: TimeInterval? = nil, adjacentAlpha: CGFloat = 1, configure: @escaping @MainActor @Sendable (Page, Int) -> Void, onSelect: @escaping @MainActor @Sendable (Int) -> Void) where Page : GridCarouselPage
+Platea.GridCarouselCell.didMoveToWindow() | public @MainActor override func didMoveToWindow()
+Platea.GridCarouselCell.init(frame:) | public @MainActor override init(frame: CGRect)
+Platea.GridCarouselCell.layoutSubviews() | public @MainActor override func layoutSubviews()
+Platea.GridCarouselCell.preferredLayoutAttributesFitting(_:) | public @MainActor override func preferredLayoutAttributesFitting(_ attributes: UICollectionViewLayoutAttributes) -> UICollectionViewLayoutAttributes
+Platea.GridCarouselCell.prepareForReuse() | public @MainActor override func prepareForReuse()
+Platea.GridCarouselCell.scrollViewDidEndDecelerating(_:) | public @MainActor func scrollViewDidEndDecelerating(_ scrollView: UIScrollView)
+Platea.GridCarouselCell.scrollViewDidEndDragging(_:willDecelerate:) | public @MainActor func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool)
+Platea.GridCarouselCell.scrollViewDidEndScrollingAnimation(_:) | public @MainActor func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView)
+Platea.GridCarouselCell.scrollViewDidScroll(_:) | public @MainActor func scrollViewDidScroll(_ scrollView: UIScrollView)
+Platea.GridCarouselCell.scrollViewWillBeginDragging(_:) | public @MainActor func scrollViewWillBeginDragging(_ scrollView: UIScrollView)
+Platea.GridCarouselCell.scrollViewWillEndDragging(_:withVelocity:targetContentOffset:) | public @MainActor func scrollViewWillEndDragging(_ scrollView: UIScrollView, withVelocity velocity: CGPoint, targetContentOffset target: UnsafeMutablePointer<CGPoint>)
+Platea.GridCarouselCell.transitionSource(at:) | public @MainActor func transitionSource(at page: Int) -> UIView?
+Platea.GridCarouselPage | conformsTo CoreLocation.CLBodyIdentifiable
+Platea.GridCarouselPage | conformsTo CoreMotion.CMBodyIdentifiable
+Platea.GridCarouselPage | conformsTo Foundation.NSCoding
+Platea.GridCarouselPage | conformsTo ObjectiveC.NSObjectProtocol
+Platea.GridCarouselPage | conformsTo QuartzCore.CALayerDelegate
+Platea.GridCarouselPage | conformsTo Swift.CVarArg
+Platea.GridCarouselPage | conformsTo Swift.CustomDebugStringConvertible
+Platea.GridCarouselPage | conformsTo Swift.CustomStringConvertible
+Platea.GridCarouselPage | conformsTo Swift.Equatable
+Platea.GridCarouselPage | conformsTo Swift.Hashable
+Platea.GridCarouselPage | conformsTo UIKit.UIAccessibilityIdentification
+Platea.GridCarouselPage | conformsTo UIKit.UIActivityItemsConfigurationProviding
+Platea.GridCarouselPage | conformsTo UIKit.UIAppearance
+Platea.GridCarouselPage | conformsTo UIKit.UIAppearanceContainer
+Platea.GridCarouselPage | conformsTo UIKit.UIDynamicItem
+Platea.GridCarouselPage | conformsTo UIKit.UIFocusEnvironment
+Platea.GridCarouselPage | conformsTo UIKit.UIFocusItem
+Platea.GridCarouselPage | conformsTo UIKit.UIFocusItemContainer
+Platea.GridCarouselPage | conformsTo UIKit.UILargeContentViewerItem
+Platea.GridCarouselPage | conformsTo UIKit.UIPasteConfigurationSupporting
+Platea.GridCarouselPage | conformsTo UIKit.UIPopoverPresentationControllerSourceItem
+Platea.GridCarouselPage | conformsTo UIKit.UIResponderStandardEditActions
+Platea.GridCarouselPage | conformsTo UIKit.UITraitChangeObservable
+Platea.GridCarouselPage | conformsTo UIKit.UITraitEnvironment
+Platea.GridCarouselPage | conformsTo UIKit.UIUserActivityRestoring
+Platea.GridCarouselPage | conformsTo UIUtilities.UICoordinateSpace
+Platea.GridCarouselPage | inheritsFrom UIKit.UICollectionViewCell
+Platea.GridCarouselPage | open @MainActor class GridCarouselPage
+Platea.GridCarouselPage.advance() | public @MainActor func advance()
+Platea.GridCarouselPage.focusDidChange(_:) | open @MainActor func focusDidChange(_ focused: Bool)
+Platea.GridCarouselPage.pauseAutoAdvance() | public @MainActor func pauseAutoAdvance()
+Platea.GridLoopingRailCell | conformsTo CoreLocation.CLBodyIdentifiable
+Platea.GridLoopingRailCell | conformsTo CoreMotion.CMBodyIdentifiable
+Platea.GridLoopingRailCell | conformsTo Foundation.NSCoding
+Platea.GridLoopingRailCell | conformsTo ObjectiveC.NSObjectProtocol
+Platea.GridLoopingRailCell | conformsTo QuartzCore.CALayerDelegate
+Platea.GridLoopingRailCell | conformsTo Swift.CVarArg
+Platea.GridLoopingRailCell | conformsTo Swift.CustomDebugStringConvertible
+Platea.GridLoopingRailCell | conformsTo Swift.CustomStringConvertible
+Platea.GridLoopingRailCell | conformsTo Swift.Equatable
+Platea.GridLoopingRailCell | conformsTo Swift.Hashable
+Platea.GridLoopingRailCell | conformsTo Swift.SendableMetatype
+Platea.GridLoopingRailCell | conformsTo UIKit.UIAccessibilityIdentification
+Platea.GridLoopingRailCell | conformsTo UIKit.UIActivityItemsConfigurationProviding
+Platea.GridLoopingRailCell | conformsTo UIKit.UIAppearance
+Platea.GridLoopingRailCell | conformsTo UIKit.UIAppearanceContainer
+Platea.GridLoopingRailCell | conformsTo UIKit.UIDynamicItem
+Platea.GridLoopingRailCell | conformsTo UIKit.UIFocusEnvironment
+Platea.GridLoopingRailCell | conformsTo UIKit.UIFocusItem
+Platea.GridLoopingRailCell | conformsTo UIKit.UIFocusItemContainer
+Platea.GridLoopingRailCell | conformsTo UIKit.UILargeContentViewerItem
+Platea.GridLoopingRailCell | conformsTo UIKit.UIPasteConfigurationSupporting
+Platea.GridLoopingRailCell | conformsTo UIKit.UIPopoverPresentationControllerSourceItem
+Platea.GridLoopingRailCell | conformsTo UIKit.UIResponderStandardEditActions
+Platea.GridLoopingRailCell | conformsTo UIKit.UITraitChangeObservable
+Platea.GridLoopingRailCell | conformsTo UIKit.UITraitEnvironment
+Platea.GridLoopingRailCell | conformsTo UIKit.UIUserActivityRestoring
+Platea.GridLoopingRailCell | conformsTo UIUtilities.UICoordinateSpace
+Platea.GridLoopingRailCell | inheritsFrom UIKit.UICollectionViewCell
+Platea.GridLoopingRailCell | public @MainActor final class GridLoopingRailCell
+Platea.GridLoopingRailCell.Repetition | conformsTo Swift.Equatable
+Platea.GridLoopingRailCell.Repetition | conformsTo Swift.Hashable
+Platea.GridLoopingRailCell.Repetition | conformsTo Swift.Sendable
+Platea.GridLoopingRailCell.Repetition | conformsTo Swift.SendableMetatype
+Platea.GridLoopingRailCell.Repetition | public enum Repetition
+Platea.GridLoopingRailCell.Repetition.bidirectional | public case bidirectional
+Platea.GridLoopingRailCell.Repetition.finite | public case finite
+Platea.GridLoopingRailCell.Repetition.forward | public case forward
+Platea.GridLoopingRailCell.configure(items:width:spacing:repetition:registration:leadingSlotID:onLeadingChange:onSelect:) | public @MainActor func configure<Model, Cell>(items: [Model], width: CGFloat, spacing: GridSpacing = .standard, repetition: GridLoopingRailCell.Repetition = .bidirectional, registration: UICollectionView.CellRegistration<Cell, Model>, leadingSlotID: String? = nil, onLeadingChange: @escaping @MainActor @Sendable (String) -> Void = { _ in }, onSelect: @escaping @MainActor @Sendable (Model) -> Void) where Model : GridItemModel, Cell : UICollectionViewCell
+Platea.GridLoopingRailCell.init(frame:) | public @MainActor override init(frame: CGRect)
+Platea.GridLoopingRailCell.layoutSubviews() | public @MainActor override func layoutSubviews()
+Platea.GridLoopingRailCell.prepareForReuse() | public @MainActor override func prepareForReuse()
+Platea.GridLoopingRailCell.transitionSource(for:) | public @MainActor func transitionSource(for slotID: String) -> UIView?
+Platea.PlateaController | conformsTo UIKit.UIPasteConfigurationSupporting
+Platea.PlateaGrid.onRefresh(using:perform:) | public @MainActor func onRefresh(using control: UIRefreshControl? = nil, perform action: (@MainActor @Sendable () async -> Void)?)
+Platea.PlateaGridView | conformsTo CoreMotion.CMBodyIdentifiable
+Platea.PlateaGridView | conformsTo Swift.SendableMetatype
+Platea.PlateaGridView | conformsTo UIKit.UILargeContentViewerItem
+Platea.PlateaGridView | conformsTo UIKit.UIPasteConfigurationSupporting
+
+[tvOS only]
+

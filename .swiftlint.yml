@@ -1,0 +1,23 @@
+# Copyright © 2026 Victor Kudelin
+# SPDX-License-Identifier: MIT
+
+included:
+  - Sources
+  - Tests
+  - Examples
+only_rules:
+  - force_try
+  - force_cast
+  - unused_setter_value
+  - weak_delegate
+  - custom_rules
+custom_rules:
+  unsafe_concurrency:
+    name: "Check isolation"
+    regex: '(@unchecked\s+(?:Swift\.)?Sendable\b|@preconcurrency\b|nonisolated\s*\(\s*unsafe\s*\)|\bTask\s*(?:<[^{}\n]*>\s*)?\.\s*(?:immediateDetached|detached)\b|\bDispatchQueue\b|\bMainActor\s*\.\s*assumeIsolated\b)'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+      - string
+    message: "Use checked Sendable, explicit isolation and cancellable structured work."
+    severity: error

@@ -1,0 +1,25 @@
+# Copyright © 2026 Victor Kudelin
+# SPDX-License-Identifier: MIT
+
+name: Feature proposal
+description: Suggest a change to Platea
+title: "[Feature] "
+body:
+  - type: textarea
+    id: caller
+    attributes:
+      label: What are you trying to build?
+      description: Show how you do it today and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: How would you like it to work?
+      description: A few lines of Swift or a sketch of the screen would help.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Compatibility, accessibility and alternatives

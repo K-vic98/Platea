@@ -1,0 +1,26 @@
+# Copyright © 2026 Victor Kudelin
+# SPDX-License-Identifier: MIT
+
+# Keep the Xcode 27.3-only tests out of the default project.
+include:
+  - project.yml
+targets:
+  DeviceUITests:
+    type: bundle.ui-testing
+    deploymentTarget: "27.0"
+    platform: iOS
+    sources: [DeviceUITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.marketplace.device-tests
+        TEST_TARGET_NAME: Marketplace
+    dependencies:
+      - target: Marketplace
+schemes:
+  DeviceChecks:
+    build:
+      targets:
+        Marketplace: all
+        DeviceUITests: [test]
+    test:
+      targets: [DeviceUITests]

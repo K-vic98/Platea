@@ -1,0 +1,36 @@
+# Copyright © 2026 Victor Kudelin
+# SPDX-License-Identifier: MIT
+
+name: Bug report
+description: Reproduce a problem in Platea or one of its examples
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic data. Report vulnerabilities privately as described in SECURITY.md.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected area
+      options: [Platea, PlateaPaging, PlateaSwiftUI, Beans, Documentation, Other]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Revision, Xcode, Swift, OS and device
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include a small example and the steps that trigger the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true

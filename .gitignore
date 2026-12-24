@@ -1,0 +1,24 @@
+# Copyright © 2026 Victor Kudelin
+# SPDX-License-Identifier: MIT
+
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+reports/
+.xcmutate/
+*.xcuserstate
+xcuserdata/
+Examples/Marketplace/Marketplace.xcodeproj/
+__pycache__/
+*.pyc
+
+# Local notes, test output and signing files
+/Local/
+*.xcresult/
+*.xcarchive/
+.env
+.env.*
+!.env.example
+*.p12
+*.mobileprovision

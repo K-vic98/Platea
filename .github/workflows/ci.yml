@@ -1,0 +1,16 @@
+name: Platea
+on:
+  pull_request:
+  push:
+    branches: [main, develop, 'release/**']
+  workflow_dispatch:
+  schedule:
+    - cron: '21 4 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: platea-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    uses: K-vic98/ios-ci/.github/workflows/swift.yml@0eaa80aa2480e6c20ebddf6d254a586732d2b28d

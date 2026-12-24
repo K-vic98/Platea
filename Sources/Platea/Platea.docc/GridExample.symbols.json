@@ -1,0 +1,92 @@
+{
+    "metadata": {
+        "formatVersion": {
+            "major": 0,
+            "minor": 1,
+            "patch": 0
+        },
+        "generator": "snippet-extract"
+    },
+    "module": {
+        "isVirtual": true,
+        "name": "Platea",
+        "platform": {}
+    },
+    "relationships": [],
+    "symbols": [
+        {
+            "accessLevel": "public",
+            "docComment": {
+                "lines": [
+                    {
+                        "text": "Copyright © 2026 Victor Kudelin"
+                    },
+                    {
+                        "text": "SPDX-License-Identifier: MIT"
+                    }
+                ]
+            },
+            "identifier": {
+                "interfaceLanguage": "swift",
+                "precise": "$snippet__Platea.main"
+            },
+            "isVirtual": true,
+            "kind": {
+                "displayName": "Snippet",
+                "identifier": "snippet"
+            },
+            "names": {
+                "title": "main"
+            },
+            "pathComponents": [
+                "Snippets",
+                "main"
+            ],
+            "snippet": {
+                "language": "swift",
+                "lines": [
+                    "import Platea",
+                    "import PlateaPaging",
+                    "",
+                    "struct Coffee: GridItemModel, Identifiable {",
+                    "    let id: String",
+                    "    let name: String",
+                    "    var slotID: String { id }",
+                    "}",
+                    "",
+                    "enum Failure: Error { case offline }",
+                    "var page = PageState<Coffee, Int, Failure>(listID: \"shop\")",
+                    "let products = [Coffee(id: \"guji\", name: \"Ethiopia Guji\"), Coffee(id: \"nyeri\", name: \"Kenya Nyeri\")]",
+                    "guard let first = page.reduce(.appeared) else { fatalError(\"Missing initial request\") }",
+                    "let next = page.reduce(.loaded(first, items: products, next: 2))",
+                    "precondition(next == nil)",
+                    "",
+                    "guard let more = page.reduce(.nearEnd) else { fatalError(\"Missing next page\") }",
+                    "_ = page.reduce(.failed(more, .offline))",
+                    "guard let retry = page.reduce(.retry), retry.cursor == more.cursor else { fatalError(\"Missing retry\") }",
+                    "let extra = Coffee(id: \"huila\", name: \"Colombia Huila\")",
+                    "_ = page.reduce(.loaded(retry, items: [products[1], extra], next: nil))",
+                    "",
+                    "let screen = try GridSnapshot([",
+                    "    GridSection(id: \"featured\", layout: .rail(width: 160, height: 220), items: [products[0]]),",
+                    "    GridSection(id: \"catalog\", layout: .grid(compact: 2, regular: 4, height: 240), items: page.items),",
+                    "])",
+                    "precondition(screen.itemCount == 4 && page.items.count == 3)",
+                    "for section in screen.sections {",
+                    "    print(\"\\(section.id): \\(section.items.map(\\.slotID).joined(separator: \", \"))\")",
+                    "}"
+                ],
+                "slices": {
+                    "retry": [
+                        16,
+                        21
+                    ],
+                    "snapshot": [
+                        22,
+                        26
+                    ]
+                }
+            }
+        }
+    ]
+}

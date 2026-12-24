@@ -1,0 +1,199 @@
+# Copyright © 2026 Victor Kudelin
+# SPDX-License-Identifier: MIT
+
+name: Marketplace
+options:
+  deploymentTarget:
+    iOS: "16.0"
+    tvOS: "16.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+packages:
+  Platea:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    # Ask the Xcode metadata processor to inspect each binary even without a direct App Intents dependency.
+    LM_FORCE_LINK_GENERATION: YES
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  Marketplace:
+    type: application
+    platform: iOS
+    sources: [App, Model, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.marketplace
+        INFOPLIST_KEY_CFBundleDisplayName: Beans
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+    dependencies:
+      - package: Platea
+        product: Platea
+      - package: Platea
+        product: PlateaPaging
+  BeansSwiftUI:
+    type: application
+    platform: iOS
+    sources: [SwiftUIApp, Model, Shared/Coffee]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.beans.swiftui
+        INFOPLIST_KEY_CFBundleDisplayName: Beans SwiftUI
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+    dependencies:
+      - package: Platea
+        product: Platea
+      - package: Platea
+        product: PlateaPaging
+      - package: Platea
+        product: PlateaSwiftUI
+  BeansTV:
+    type: application
+    platform: tvOS
+    sources: [TVApp, Model, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.beans.tv
+        INFOPLIST_KEY_CFBundleDisplayName: Beans
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        TARGETED_DEVICE_FAMILY: "3"
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+    dependencies:
+      - package: Platea
+        product: Platea
+      - package: Platea
+        product: PlateaPaging
+      - package: Platea
+        product: PlateaSwiftUI
+  BeansTVTests:
+    type: bundle.unit-test
+    deploymentTarget: "17.0"
+    platform: tvOS
+    sources: [TVTests]
+    hostApplication: BeansTV
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.beans.tv.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/BeansTV.app/BeansTV
+        BUNDLE_LOADER: $(TEST_HOST)
+    dependencies:
+      - target: BeansTV
+  MarketplaceUITests:
+    type: bundle.ui-testing
+    deploymentTarget: "17.0"
+    platform: iOS
+    sources: [UITests, UITestSupport]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.marketplace.uitests
+        TEST_TARGET_NAME: Marketplace
+        # XcodeGen inherits the legacy UI bundle alias for Testing. Use Xcode 27's Swift Testing runner.
+        TESTING_FRAMEWORK_MODULE_ALIAS_FLAGS: ""
+    dependencies:
+      - target: Marketplace
+  CatalogUITests:
+    type: bundle.ui-testing
+    deploymentTarget: "17.0"
+    platform: iOS
+    sources: [CatalogUITests, UITestSupport]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.beans.swiftui.uitests
+        TEST_TARGET_NAME: BeansSwiftUI
+        TESTING_FRAMEWORK_MODULE_ALIAS_FLAGS: ""
+    dependencies:
+      - target: BeansSwiftUI
+  BeansTVUITests:
+    type: bundle.ui-testing
+    deploymentTarget: "17.0"
+    platform: tvOS
+    sources: [TVUITests, UITestSupport]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.beans.tv.uitests
+        TEST_TARGET_NAME: BeansTV
+        TESTING_FRAMEWORK_MODULE_ALIAS_FLAGS: ""
+    dependencies:
+      - target: BeansTV
+  MarketplaceTests:
+    type: bundle.unit-test
+    deploymentTarget: "17.0"
+    platform: iOS
+    sources: [Tests, ModelTests, ../../Tests/WindowSupport]
+    hostApplication: Marketplace
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.marketplace.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Marketplace.app/Marketplace
+        BUNDLE_LOADER: $(TEST_HOST)
+    dependencies:
+      - target: Marketplace
+      - package: Platea
+        product: Platea
+      - package: Platea
+        product: PlateaPaging
+  GridScreenTests:
+    type: bundle.unit-test
+    deploymentTarget: "17.0"
+    platform: iOS
+    sources:
+      - ../../Tests/PlateaTests/UIKit
+      - ../../Tests/PlateaSwiftUITests
+      - ../../Tests/PlateaTests/Fixtures
+      - ../../Tests/WindowSupport
+    hostApplication: BeansSwiftUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.platea.grid-screen-tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/BeansSwiftUI.app/BeansSwiftUI
+        BUNDLE_LOADER: $(TEST_HOST)
+    dependencies:
+      - target: BeansSwiftUI
+schemes:
+  Marketplace:
+    build:
+      targets:
+        Marketplace: all
+        MarketplaceTests: [test]
+        MarketplaceUITests: [test]
+    test:
+      targets: [MarketplaceTests, MarketplaceUITests]
+
+  BeansSwiftUI:
+    build:
+      targets:
+        BeansSwiftUI: all
+        GridScreenTests: [test]
+        CatalogUITests: [test]
+    test:
+      targets: [GridScreenTests, CatalogUITests]
+    run:
+      config: Debug
+
+  BeansTV:
+    build:
+      targets:
+        BeansTV: all
+        BeansTVTests: [test]
+        BeansTVUITests: [test]
+    test:
+      targets: [BeansTVTests, BeansTVUITests]
+    run:
+      config: Debug
