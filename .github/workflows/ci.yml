@@ -2,7 +2,7 @@ name: Platea
 on:
   pull_request:
   push:
-    branches: [main, develop, 'release/**']
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '21 4 * * 1'
@@ -13,4 +13,19 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
-    uses: K-vic98/ios-ci/.github/workflows/swift.yml@0eaa80aa2480e6c20ebddf6d254a586732d2b28d
+    uses: K-vic98/ios-ci/.github/workflows/swift.yml@c1dbc3394f2d094fd238a0b94bab31f9213a558a
+  report:
+    needs: verify
+    if: >-
+      ${{ !cancelled() && github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.user.login != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: K-vic98/ios-ci/reports@c1dbc3394f2d094fd238a0b94bab31f9213a558a
+        with:
+          outputs: ${{ toJSON(needs.verify.outputs) }}
+          result: ${{ needs.verify.result }}
