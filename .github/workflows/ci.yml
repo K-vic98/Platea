@@ -13,4 +13,19 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
-    uses: K-vic98/ios-ci/.github/workflows/swift.yml@72c7b82788ca767a753f71f30e64d7b3cac82dd7
+    uses: K-vic98/ios-ci/.github/workflows/swift.yml@c1dbc3394f2d094fd238a0b94bab31f9213a558a
+  report:
+    needs: verify
+    if: >-
+      ${{ !cancelled() && github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.user.login != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: K-vic98/ios-ci/reports@c1dbc3394f2d094fd238a0b94bab31f9213a558a
+        with:
+          outputs: ${{ toJSON(needs.verify.outputs) }}
+          result: ${{ needs.verify.result }}
