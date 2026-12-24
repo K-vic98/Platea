@@ -33,9 +33,9 @@
 
 ## Installation
 
-In Xcode, choose **File → Add Package Dependencies** and enter `https://github.com/K-vic98/Platea.git`. Select **Up to Next Minor Version** starting at `0.1.0`, then add the products your target uses.
+In Xcode, choose **File → Add Package Dependencies** and enter `https://github.com/K-vic98/Platea.git`. Select **Up to Next Minor Version** starting at `0.1.1`, then add the products your target uses.
 
-In a Swift package, use `.package(url: "https://github.com/K-vic98/Platea.git", .upToNextMinor(from: "0.1.0"))`. For paging alone, add `.product(name: "PlateaPaging", package: "Platea")` to your target's dependencies.
+In a Swift package, use `.package(url: "https://github.com/K-vic98/Platea.git", .upToNextMinor(from: "0.1.1"))`. For paging alone, add `.product(name: "PlateaPaging", package: "Platea")` to your target's dependencies.
 
 | Product | Use it for | Depends on |
 | --- | --- | --- |

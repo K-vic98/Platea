@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.1.1
+
+Two badges in the README show which Swift versions and platforms build successfully on the [Swift Package Index](https://swiftpackageindex.com/K-vic98/Platea).
+
+GitHub Actions updates one test report comment on pull requests from this repository. Forks and Dependabot can view the summary in Actions. Package and mutation tests share one Mac and produce separate reports. See the [contributing guide](CONTRIBUTING.md#pull-requests-and-checks) for the required checks and release process.
+
+The library code and public API are unchanged from 0.1.0. No migration is required.
+
 ## 0.1.0
 
 Platea’s first release supports Swift 6 and Xcode 16 or later. UIKit and SwiftUI require iOS 16 or tvOS 16. Models, snapshots and paging also work on macOS 13.
