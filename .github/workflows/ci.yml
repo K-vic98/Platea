@@ -13,9 +13,28 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
-    uses: K-vic98/ios-ci/.github/workflows/swift.yml@c1dbc3394f2d094fd238a0b94bab31f9213a558a
-  report:
+    uses: K-vic98/ios-ci/.github/workflows/swift.yml@9fdffec123990826ffdda8d6856e79f7e62216fc
+  recover:
     needs: verify
+    if: >-
+      ${{ !cancelled() && github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.user.login != 'dependabot[bot]' &&
+          needs.verify.outputs.docs_only != 'true' &&
+          (needs.verify.result != 'success' || github.run_attempt > 1) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      reports: ${{ steps.collect.outputs.reports }}
+    steps:
+      - id: collect
+        uses: K-vic98/ios-ci/reports/recover@9fdffec123990826ffdda8d6856e79f7e62216fc
+        with:
+          outputs: ${{ toJSON(needs.verify.outputs) }}
+  report:
+    needs: [verify, recover]
     if: >-
       ${{ !cancelled() && github.event_name == 'pull_request' &&
           github.event.pull_request.head.repo.full_name == github.repository &&
@@ -25,7 +44,7 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - uses: K-vic98/ios-ci/reports@c1dbc3394f2d094fd238a0b94bab31f9213a558a
+      - uses: K-vic98/ios-ci/reports@9fdffec123990826ffdda8d6856e79f7e62216fc
         with:
-          outputs: ${{ toJSON(needs.verify.outputs) }}
+          outputs: ${{ needs.recover.outputs.reports || toJSON(needs.verify.outputs) }}
           result: ${{ needs.verify.result }}
