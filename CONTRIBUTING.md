@@ -17,11 +17,17 @@ Use lowercase words separated by hyphens. Documentation and maintenance also use
 
 ### Pull requests and checks
 
-Open pull requests against `develop` for features and fixes. Wait for the `verify / gate` check. It requires every selected job to pass. The minimum job uses Xcode 16. The package job runs the package and mutation checks on one Mac with separate worktrees and reports.
+Open pull requests against `develop` for features and fixes. Wait for `verify / gate`. It requires the plan and all selected checks to pass.
 
-Open a pull request into `main` to prepare a release or hotfix. Pull requests into `main` and those involving `release/*` or `hotfix/*` run extended checks as well. Manual and scheduled runs include extended checks. A push to `main` verifies the final commit.
+| Change | What runs |
+| --- | --- |
+| Prose, links or badges in [listed Markdown files](https://github.com/K-vic98/ios-ci/blob/9fdffec123990826ffdda8d6856e79f7e62216fc/packages/Platea/project.json) on a `feature/*` or `bugfix/*` PR into `develop` | Linux checks whitespace and local file paths. |
+| Swift examples in code blocks, DocC, source, tests, CI, file moves or other changes | Xcode 16 compatibility, package checks and mutation tests. |
+| PRs into `main` or involving `release/*` or `hotfix/*` | All regular checks plus the extended suite, including accessibility and Apple TV tests. |
 
-On pull requests from this repository, GitHub Actions updates one test report comment with the commit, counts and duration for each suite. Check the commit before reading the results. For forks and Dependabot, open the run under **Checks** to see the summary. Reports are available for seven days.
+The fast path requires edits to existing files only. Compiled examples in the README and guides still run on a Mac when their code changes. If the comparison is inconclusive, CI keeps the Apple jobs. Package and mutation tests share one Mac with separate worktrees and reports. Manual and scheduled runs include extended checks. A push to `main` verifies the final commit.
+
+On pull requests from this repository, GitHub Actions updates a single comment for the current commit. It shows either the documentation check or the counts and duration for each test suite. If a runner is unavailable, the report can still show results from other jobs. For forks and Dependabot, open **Checks** to see the summary. Test artifacts are available for seven days.
 
 ### Releases and hotfixes
 
