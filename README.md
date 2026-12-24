@@ -1,6 +1,8 @@
 # Platea
 
-[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](Package.swift)
+[![Swift versions on Swift Package Index](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FK-vic98%2FPlatea%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/K-vic98/Platea)
+[![Platforms on Swift Package Index](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FK-vic98%2FPlatea%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/K-vic98/Platea)
+
 [![SwiftPM compatible](https://img.shields.io/badge/SwiftPM-compatible-5468D4)](#installation)
 [![CI](https://github.com/K-vic98/Platea/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/K-vic98/Platea/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-21866A)](LICENSE)
