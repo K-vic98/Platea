@@ -21,7 +21,7 @@ Open pull requests against `develop` for features and fixes. Wait for `verify / 
 
 | Change | What runs |
 | --- | --- |
-| Prose, links or badges in [listed Markdown files](https://github.com/K-vic98/ios-ci/blob/00d532160feae75c2cda9383df38d6ec09ac7b91/packages/Platea/project.json) on a `feature/*` or `bugfix/*` PR into `develop` | Linux checks whitespace and local file paths. |
+| Prose, links or badges in [listed Markdown files](https://github.com/K-vic98/ios-ci/blob/a067f83f8cfd3f55700eb6d94e84e33810306d89/packages/Platea/project.json) on a `feature/*` or `bugfix/*` PR into `develop` | Linux checks whitespace and local file paths. |
 | Swift examples in code blocks, DocC, source, tests, CI, file moves or other changes | Xcode 16 compatibility, package checks and mutation tests. |
 | PRs into `main` or involving `release/*` or `hotfix/*` | All regular checks plus the extended suite, including accessibility and Apple TV tests. |
 
