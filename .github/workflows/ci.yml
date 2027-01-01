@@ -13,7 +13,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
-    uses: K-vic98/ios-ci/.github/workflows/swift.yml@9fdffec123990826ffdda8d6856e79f7e62216fc
+    uses: K-vic98/ios-ci/.github/workflows/swift.yml@00d532160feae75c2cda9383df38d6ec09ac7b91
+    with:
+      owner_mac: ${{ vars.PLATEA_MAC != 'off' }}
   recover:
     needs: verify
     if: >-
@@ -30,7 +32,7 @@ jobs:
       reports: ${{ steps.collect.outputs.reports }}
     steps:
       - id: collect
-        uses: K-vic98/ios-ci/reports/recover@9fdffec123990826ffdda8d6856e79f7e62216fc
+        uses: K-vic98/ios-ci/reports/recover@00d532160feae75c2cda9383df38d6ec09ac7b91
         with:
           outputs: ${{ toJSON(needs.verify.outputs) }}
   report:
@@ -44,7 +46,7 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - uses: K-vic98/ios-ci/reports@9fdffec123990826ffdda8d6856e79f7e62216fc
+      - uses: K-vic98/ios-ci/reports@00d532160feae75c2cda9383df38d6ec09ac7b91
         with:
           outputs: ${{ needs.recover.outputs.reports || toJSON(needs.verify.outputs) }}
           result: ${{ needs.verify.result }}
