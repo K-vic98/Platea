@@ -21,13 +21,15 @@ Open pull requests against `develop` for features and fixes. Wait for `verify / 
 
 | Change | What runs |
 | --- | --- |
-| Prose, links or badges in [listed Markdown files](https://github.com/K-vic98/ios-ci/blob/a067f83f8cfd3f55700eb6d94e84e33810306d89/packages/Platea/project.json) on a `feature/*` or `bugfix/*` PR into `develop` | Linux checks whitespace and local file paths. |
+| Prose, links or badges in [listed Markdown files](https://github.com/K-vic98/ios-ci/blob/a87b1f2f0efedd7165e4c8c84152e1eb8fb77259/packages/Platea/project.json) on a `feature/*` or `bugfix/*` PR into `develop` | Linux checks whitespace and local file paths. |
 | Swift examples in code blocks, DocC, source, tests, CI, file moves or other changes | Xcode 16 compatibility, package checks and mutation tests. |
 | PRs into `main` or involving `release/*` or `hotfix/*` | All regular checks plus the extended suite, including accessibility and Apple TV tests. |
 
 The fast path requires edits to existing files only. Compiled examples in the README and guides still run on a Mac when their code changes. If the comparison is inconclusive, CI keeps the Apple jobs. External pull requests use GitHub-hosted machines. For the repository owner's own branches, a dedicated Mac may accept the package, mutation and extended checks for the exact merge revision. Xcode 16 always runs on GitHub when Apple checks are required. If the Mac is busy or offline, GitHub runs the full matrix. Once accepted, any missing or failing result blocks the gate. Use **Re-run all jobs** to request a fresh check. Manual and scheduled runs include extended checks. A push to `main` verifies the final commit.
 
 On pull requests from this repository, GitHub Actions updates a single comment for the current commit. It shows either the documentation check or the counts and duration for each test suite. If a runner is unavailable, the report can still show results from other jobs. For forks and Dependabot, open **Checks** to see the summary. Hosted test artifacts are available for seven days. The dedicated Mac returns counts and suite results to GitHub and keeps detailed logs locally.
+
+For ready PRs by the repository owner from a branch in this repository, roborev may post an advisory Codex review in a separate comment. Check the commit ID at the top of the review. A new push replaces the previous report. External PRs are excluded. This review does not affect `verify / gate`.
 
 ### Releases and hotfixes
 
